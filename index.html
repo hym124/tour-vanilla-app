@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>대한민국 지역별 관광지 탐색 & 찜 보관함</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <h1 class="logo">🗺️ 국내 관광지 탐색</h1>
+      <div class="auth-area" id="auth-area">
+        <span id="user-greeting" class="user-greeting hidden"></span>
+        <button id="open-auth-btn" class="btn btn-primary">로그인 / 회원가입</button>
+        <button id="logout-btn" class="btn btn-outline hidden">로그아웃</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 탭 & 지역 선택 컨트롤 -->
+    <section class="controls">
+      <div class="tabs">
+        <button id="tab-explore" class="tab-btn active">관광지 탐색</button>
+        <button id="tab-bookmarks" class="tab-btn">
+          내 찜 보관함 <span id="bookmark-count" class="badge">0</span>
+        </button>
+      </div>
+
+      <div class="search-bar" id="search-bar">
+        <select id="area-select" aria-label="지역 선택">
+          <option value="">-- 지역을 선택하세요 --</option>
+          <option value="1">서울</option>
+          <option value="2">인천</option>
+          <option value="3">대전</option>
+          <option value="4">대구</option>
+          <option value="5">광주</option>
+          <option value="6">부산</option>
+          <option value="7">울산</option>
+          <option value="8">세종</option>
+          <option value="31">경기도</option>
+          <option value="32">강원특별자치도</option>
+          <option value="33">충청북도</option>
+          <option value="34">충청남도</option>
+          <option value="35">경상북도</option>
+          <option value="36">경상남도</option>
+          <option value="37">전북특별자치도</option>
+          <option value="38">전라남도</option>
+          <option value="39">제주도</option>
+        </select>
+        <button id="search-btn" class="btn btn-primary">조회하기</button>
+      </div>
+    </section>
+
+    <!-- 상태 메시지 (로딩, 안내, 에러) -->
+    <p id="status-message" class="status-message">
+      지역을 선택한 뒤 <strong>조회하기</strong> 버튼을 눌러 관광지를 확인하세요.
+    </p>
+
+    <!-- 시각화 목록 뷰 -->
+    <section id="card-grid" class="card-grid"></section>
+  </main>
+
+  <!-- 로그인 / 회원가입 모달 -->
+  <div id="auth-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content">
+      <button id="close-modal-btn" class="modal-close" aria-label="닫기">&times;</button>
+      <h2 id="auth-modal-title">로그인</h2>
+
+      <form id="auth-form">
+        <div id="name-field" class="form-group hidden">
+          <label for="auth-name">이름 (닉네임)</label>
+          <input type="text" id="auth-name" placeholder="홍길동" />
+        </div>
+        <div class="form-group">
+          <label for="auth-email">이메일</label>
+          <input type="email" id="auth-email" required placeholder="example@email.com" />
+        </div>
+        <div class="form-group">
+          <label for="auth-password">비밀번호</label>
+          <input type="password" id="auth-password" required minlength="6" placeholder="6자 이상 입력" />
+        </div>
+        <p id="auth-error" class="error-text hidden"></p>
+        <button type="submit" id="auth-submit-btn" class="btn btn-primary btn-full">로그인</button>
+      </form>
+
+      <div class="auth-switch">
+        <span id="auth-switch-text">계정이 없으신가요?</span>
+        <button type="button" id="auth-switch-btn" class="link-btn">회원가입</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
